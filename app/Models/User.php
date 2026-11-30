@@ -34,4 +34,9 @@ class User extends Authenticatable
     {
     return $this->hasOne(Quester::class);
     }
+
+    public function postedQuests()
+    {
+    return $this->hasMany(Quest::class, 'user_id');
+    }
 }

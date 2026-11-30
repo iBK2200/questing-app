@@ -18,4 +18,9 @@ class Quest extends Model
     {
         return $this->hasMany(Comment::class);
     }
+
+    public function poster()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 }

@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             GuildSeeder::class,
             QuesterSeeder::class,
             QuestSeeder::class,
+            CommentSeeder::class,
         ]);
     }
 }

@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function quester()
+    {
+    return $this->hasOne(Quester::class);
+    }
 }

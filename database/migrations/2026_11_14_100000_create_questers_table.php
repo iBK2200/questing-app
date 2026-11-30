@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('age');
             $table->bigInteger('guild_id')->unsigned();
             $table->foreign('guild_id')->references('id')->on('guilds')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }

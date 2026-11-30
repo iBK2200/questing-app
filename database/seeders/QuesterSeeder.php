@@ -13,10 +13,16 @@ class QuesterSeeder extends Seeder
      */
     public function run(): void
     {
+        $user = User::factory()->create([
+        'name' => 'iBK',
+        'email' => 'test@example.com',
+        ]);
+        
         $q = new Quester();
         $q->username = 'iBK2200';
         $q->age = 24;
         $q->guild_id = 1;
+        $q->user_id = $user->id;
         $q->save();
 
         $p = new Profile();

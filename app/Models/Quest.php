@@ -14,5 +14,8 @@ class Quest extends Model
         return $this->belongsToMany(Quester::class);
     }
 
-
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
 }

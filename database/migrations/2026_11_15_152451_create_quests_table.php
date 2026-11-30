@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('difficulty');
             $table->integer('exp_reward');
             $table->timestamps();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
         });
     }
 

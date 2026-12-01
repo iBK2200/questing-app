@@ -1,3 +1,9 @@
+@extends('layouts.app')
+
+@section('title', 'Create Quest')
+
+@section('content')
+
 <form method="POST" action="{{ route('quests.store') }}">
     @csrf
     <p> Name: <input type="text" name="title"></p>
@@ -7,3 +13,4 @@
     <p><input type="submit" value="Create Quest"></p>
     <a href="{{ route('quests.index') }}">Cancel</a>
 </form>
+@endsection

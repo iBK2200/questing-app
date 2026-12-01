@@ -37,6 +37,11 @@
         </ul>
     </div>
     @endif
+    
+    @if (session('message'))
+    <p><b>{{ session('message') }}</b></p>
+    @endif
+    
             <!-- Page Content -->
             <main>
                 @yield('content')

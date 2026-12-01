@@ -36,7 +36,17 @@ class QuestController extends Controller
             'exp_reward' => 'required|numeric|min:0',
         ]);
 
-        return "Passed Validation";
+        $quest = new Quest();
+        $quest->title = $validatedData['title'];
+        $quest->description = $validatedData['description'];
+        $quest->difficulty = $validatedData['difficulty'];
+        $quest->exp_reward = $validatedData['exp_reward'];
+        $quest->user_id = auth()->user()->id;
+        $quest->save();
+
+        session()->flash('message', 'Quest created successfully!');
+        return redirect()->route('quests.index');
+        
     }
 
     /**

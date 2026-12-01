@@ -21,7 +21,7 @@ class QuestController extends Controller
      */
     public function create()
     {
-        //
+        return view('quests.create');
     }
 
     /**

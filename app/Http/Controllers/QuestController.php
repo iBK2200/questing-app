@@ -79,6 +79,9 @@ class QuestController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $quest = Quest::findOrFail($id);
+        $quest->delete();
+
+       return redirect()->route('quests.index')->with('message', 'Quest deleted successfully!');
     }
 }

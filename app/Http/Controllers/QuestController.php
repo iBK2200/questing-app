@@ -37,7 +37,8 @@ class QuestController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $quest = Quest::with('poster', 'comments')->findOrFail($id);
+        return view('quests.show', compact('quest'));
     }
 
     /**

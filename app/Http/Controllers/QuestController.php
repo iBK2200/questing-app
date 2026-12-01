@@ -29,7 +29,14 @@ class QuestController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validatedData = $request->validate([
+            'title' => 'required|string|max:50',
+            'description' => 'required|string',
+            'difficulty' => 'required|string|max:10',
+            'exp_reward' => 'required|integer|min:0',
+        ]);
+
+        return "Passed Validation";
     }
 
     /**

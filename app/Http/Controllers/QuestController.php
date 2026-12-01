@@ -32,8 +32,8 @@ class QuestController extends Controller
         $validatedData = $request->validate([
             'title' => 'required|string|max:50',
             'description' => 'required|string',
-            'difficulty' => 'required|string|max:10',
-            'exp_reward' => 'required|integer|min:0',
+            'difficulty' => 'required|numeric|max:10',
+            'exp_reward' => 'required|numeric|min:0',
         ]);
 
         return "Passed Validation";

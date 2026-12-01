@@ -9,6 +9,7 @@ Route::get('/', function () {
 });
 
 Route::get('/quests', [QuestController::class, 'index'])->name('quests.index');
+Route::get('/quests/{id}', [QuestController::class, 'show'])->name('quests.show');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

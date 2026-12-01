@@ -16,7 +16,7 @@
     @method('DELETE')
     <button type="submit">Delete Quest</button>
 </form>
-@endsection
-
 
 <p><a href="{{ route('quests.index') }}">Back to Quests</a></p>
+@endsection
+

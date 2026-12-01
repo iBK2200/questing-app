@@ -52,10 +52,9 @@ class QuestController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Quest $quest)
     {
-        $quest = Quest::with('poster', 'comments')->findOrFail($id);
-        return view('quests.show', compact('quest'));
+        return view('quests.show', ['quest' => $quest]);
     }
 
     /**
@@ -77,9 +76,8 @@ class QuestController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Quest $quest)
     {
-        $quest = Quest::findOrFail($id);
         $quest->delete();
 
        return redirect()->route('quests.index')->with('message', 'Quest deleted successfully!');

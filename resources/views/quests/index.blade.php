@@ -9,4 +9,5 @@
     </ul>
 
     {{ $quests->links() }}
+    <a href="{{ route('quests.create') }}" >Create New Quest</a>
 </x-app-layout>

@@ -27,5 +27,20 @@
             @endforeach
         </ul>
     @endif
+
+    <h2>Quests taken on ({{ $quester->quests->count() }})</h2>
+    @if ($quester->quests->isEmpty())
+        <p>No quests undertaken yet.</p>
+    @else
+        <ul>
+            @foreach ($quester->quests as $quest)
+                <li>
+                    <a href="{{ route('quests.show', $quest) }}">
+                        {{ $quest->title }}
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+    @endif
 </div>
 @endsection

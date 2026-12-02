@@ -13,7 +13,6 @@ Route::get('/', function () {
 
 Route::get('/questers/create', [QuesterController::class, 'create'])->name('questers.create');
 Route::post('/questers', [QuesterController::class, 'store'])->name('questers.store');
-Route::get('/questers/{quester}', [QuesterController::class, 'show'])->name('questers.show');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -28,6 +27,7 @@ Route::middleware(['auth', EnsureUserHasQuester::class])->group(function () {
     Route::put('/quests/{quest}', [QuestController::class, 'update'])->name('quests.update');
     Route::delete('/quests/{quest}', [QuestController::class, 'destroy'])->name('quests.destroy');
     Route::post('/quests/{quest}/comments', [CommentController::class, 'store'])->name('comments.store');
+    Route::get('/questers/{quester}', [QuesterController::class, 'show'])->name('questers.show');
 });
 
 Route::middleware('auth')->group(function () {

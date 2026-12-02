@@ -37,6 +37,8 @@
     <button type="submit">Post comment</button>
 </form>
 
+<p><a href="{{ route('quests.edit', $quest) }}">Edit Quest</a></p>
+
 <p><a href="{{ route('quests.index') }}">Back to Quests</a></p>
 @endsection
 

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Comment;
+use App\Models\Quest;
 use Illuminate\Http\Request;
 
 class CommentController extends Controller
@@ -25,10 +27,21 @@ class CommentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, Quest $quest)
     {
-        //
-    }
+        $validatedData = $request->validate([
+            'body' => 'required|string|max:100',
+        ]);
+
+        $comment = new Comment();
+        $comment->body = $validatedData['body'];
+        $comment->quest_id = $quest->id;
+        $comment->user_id = auth()->id();
+        $comment->save();
+        
+        session()->flash('message', 'Comment added successfully!');
+        return redirect()->route('quests.show', $quest);
+}
 
     /**
      * Display the specified resource.

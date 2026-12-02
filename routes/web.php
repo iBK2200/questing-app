@@ -14,8 +14,8 @@ Route::get('/quests/create', [QuestController::class, 'create'])->name('quests.c
 Route::post('/quests', [QuestController::class, 'store'])->name('quests.store');
 Route::get('/quests/{quest}', [QuestController::class, 'show'])->name('quests.show');
 Route::get('/quests/{quest}/edit', [QuestController::class, 'edit'])->name('quests.edit');
+Route::put('/quests/{quest}', [QuestController::class, 'update'])->name('quests.update');
 Route::delete('/quests/{quest}', [QuestController::class, 'destroy'])->name('quests.destroy');
-
 Route::post('/quests/{quest}/comments', [CommentController::class, 'store'])->name('comments.store');
 
 Route::get('/dashboard', function () {

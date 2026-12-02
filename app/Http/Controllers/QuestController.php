@@ -77,7 +77,11 @@ class QuestController extends Controller
             'exp_reward' => 'required|numeric|min:0',
         ]);
 
-        $quest->update($validatedData);
+        $quest->title = $validatedData['title'];
+        $quest->description = $validatedData['description'];
+        $quest->difficulty = $validatedData['difficulty'];
+        $quest->exp_reward = $validatedData['exp_reward'];
+        $quest->save();
 
         session()->flash('message', 'Quest updated successfully!');
         return redirect()->route('quests.show', $quest);

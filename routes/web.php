@@ -13,6 +13,7 @@ Route::get('/quests', [QuestController::class, 'index'])->name('quests.index');
 Route::get('/quests/create', [QuestController::class, 'create'])->name('quests.create');
 Route::post('/quests', [QuestController::class, 'store'])->name('quests.store');
 Route::get('/quests/{quest}', [QuestController::class, 'show'])->name('quests.show');
+Route::get('/quests/{quest}/edit', [QuestController::class, 'edit'])->name('quests.edit');
 Route::delete('/quests/{quest}', [QuestController::class, 'destroy'])->name('quests.destroy');
 
 Route::post('/quests/{quest}/comments', [CommentController::class, 'store'])->name('comments.store');

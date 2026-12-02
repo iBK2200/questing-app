@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QuestController;
 use Illuminate\Support\Facades\Route;
@@ -13,6 +14,8 @@ Route::get('/quests/create', [QuestController::class, 'create'])->name('quests.c
 Route::post('/quests', [QuestController::class, 'store'])->name('quests.store');
 Route::get('/quests/{quest}', [QuestController::class, 'show'])->name('quests.show');
 Route::delete('/quests/{quest}', [QuestController::class, 'destroy'])->name('quests.destroy');
+
+Route::post('/quests/{quest}/comments', [CommentController::class, 'store'])->name('comments.store');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

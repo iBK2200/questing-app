@@ -18,8 +18,8 @@
     </div>
 
     <div>
-        <label for="difficulty">Difficulty (1–5)</label>
-        <input type="number" id="difficulty" name="difficulty" min="1" max="5" value="{{ old('difficulty', $quest->difficulty) }}">
+        <label for="difficulty">Difficulty (1–10)</label>
+        <input type="number" id="difficulty" name="difficulty" min="1" max="10" value="{{ old('difficulty', $quest->difficulty) }}">
     </div>
 
     <div>

@@ -3,6 +3,7 @@
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QuestController;
+use App\Http\Controllers\QuesterController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {

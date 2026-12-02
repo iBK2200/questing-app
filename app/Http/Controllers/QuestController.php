@@ -68,9 +68,19 @@ class QuestController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Quest $quest)
     {
-        //
+        $validatedData = $request->validate([
+            'title' => 'required|string|max:50',
+            'description' => 'required|string',
+            'difficulty' => 'required|numeric|max:10',
+            'exp_reward' => 'required|numeric|min:0',
+        ]);
+
+        $quest->update($validatedData);
+
+        session()->flash('message', 'Quest updated successfully!');
+        return redirect()->route('quests.show', $quest);
     }
 
     /**

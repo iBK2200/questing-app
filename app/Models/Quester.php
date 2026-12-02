@@ -23,4 +23,9 @@ class Quester extends Model
     {
         return $this->belongsToMany(Quest::class);
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

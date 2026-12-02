@@ -14,4 +14,9 @@ class Comment extends Model
     {
         return $this->belongsTo(Quest::class);
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

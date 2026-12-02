@@ -17,6 +17,26 @@
     <button type="submit">Delete Quest</button>
 </form>
 
+<h2>Comments ({{ $quest->comments->count() }})</h2>
+
+@if ($quest->comments->isEmpty())
+    <p>No comments posted yet.</p>
+@else
+    @foreach ($quest->comments as $comment)
+        <div>
+            <strong>{{ $comment->user->quester?->username ?? $comment->user->name }}</strong>
+            <span>{{ $comment->created_at->diff() }}</span>
+            <p>{{ $comment->body }}</p>
+        </div>
+    @endforeach
+@endif
+
+<form method="POST" action="{{ route('comments.store', $quest) }}">
+    @csrf
+    <textarea name="body" rows="2">{{ old('body') }}</textarea>
+    <button type="submit">Post comment</button>
+</form>
+
 <p><a href="{{ route('quests.index') }}">Back to Quests</a></p>
 @endsection
 

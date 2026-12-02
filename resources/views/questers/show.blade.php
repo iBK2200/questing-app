@@ -51,6 +51,7 @@
             <div>
                 <p>{{ $comment->body }}</p>
                 <span>
+                    commented on:
                     <a href="{{ route('quests.show', $comment->quest) }}">
                         {{ $comment->quest->title }}
                     </a>

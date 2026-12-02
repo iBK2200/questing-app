@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Quester;
 
 class QuesterController extends Controller
 {
@@ -33,9 +34,16 @@ class QuesterController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Quester $quester)
     {
-        
+        $quester->load([
+            'profile',
+            'guild',
+            'quests',
+            'user.postedQuests',
+            'user.comments',
+        ]);
+        return view('questers.show', compact('quester'));        
     }
 
     /**

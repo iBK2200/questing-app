@@ -8,8 +8,18 @@
     <li><strong>Description:</strong> {{ $quest->description }}</li>
     <li><strong>Difficulty:</strong> {{ $quest->difficulty }}</li>
     <li><strong>EXP Reward:</strong> {{ $quest->exp_reward }}</li>
-    <li><strong>Posted by:</strong> {{ $quest->poster->quester->username }}</li>
+    <li><strong>Posted by:</strong>
+        @if ($quest->poster->quester)
+            <a href="{{ route('questers.show', $quest->poster->quester) }}">
+                {{ $quest->poster->quester->username }}
+            </a>
+        @else
+            {{ $quest->poster->name }}
+        @endif
+    </li>
 </ul>
+
+<p><a href="{{ route('quests.edit', $quest) }}">Edit Quest</a></p>
 
 <form method="POST" action="{{ route('quests.destroy', $quest) }}">
     @csrf
@@ -24,8 +34,16 @@
 @else
     @foreach ($quest->comments as $comment)
         <div>
-            <strong>{{ $comment->user->quester?->username ?? $comment->user->name }}</strong>
-            <span>{{ $comment->created_at->diff() }}</span>
+            <strong>
+                @if ($comment->user->quester)
+                    <a href="{{ route('questers.show', $comment->user->quester) }}">
+                        {{ $comment->user->quester->username }}
+                    </a>
+                @else
+                    {{ $comment->user->name }}
+                @endif
+            </strong>
+            <span>{{ $comment->created_at->diffForHumans() }}</span>
             <p>{{ $comment->body }}</p>
         </div>
     @endforeach
@@ -37,8 +55,5 @@
     <button type="submit">Post comment</button>
 </form>
 
-<p><a href="{{ route('quests.edit', $quest) }}">Edit Quest</a></p>
-
 <p><a href="{{ route('quests.index') }}">Back to Quests</a></p>
 @endsection
-

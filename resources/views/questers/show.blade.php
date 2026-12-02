@@ -42,5 +42,21 @@
             @endforeach
         </ul>
     @endif
+
+    <h2>Comments ({{ $quester->user->comments->count() }})</h2>
+    @if ($quester->user->comments->isEmpty())
+        <p>No comments posted yet.</p>
+    @else
+        @foreach ($quester->user->comments as $comment)
+            <div>
+                <p>{{ $comment->body }}</p>
+                <span>
+                    <a href="{{ route('quests.show', $comment->quest) }}">
+                        {{ $comment->quest->title }}
+                    </a>
+                </span>
+            </div>
+        @endforeach
+    @endif
 </div>
 @endsection

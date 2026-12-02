@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Quester;
+use App\Models\Guild;
+use App\Models\Profile;
 
 class QuesterController extends Controller
 {
@@ -20,7 +22,11 @@ class QuesterController extends Controller
      */
     public function create()
     {
-        //
+        if (auth()->user()->quester) {
+            return redirect()->route('questers.show', auth()->user()->quester);
+        }
+        $guilds = Guild::orderBy('name')->get();
+        return view('questers.create', compact('guilds'));
     }
 
     /**
@@ -28,7 +34,29 @@ class QuesterController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        if (auth()->user()->quester) {
+            return redirect()->route('questers.show', auth()->user()->quester);
+        }
+        $validated = $request->validate([
+            'username' => 'required|string|max:50|unique:questers,username',
+            'age' => 'required|integer|min:18',
+            'guild_id' => 'required|exists:guilds,id',
+        ]);
+
+        $quester = new Quester();
+        $quester->username = $validated['username'];
+        $quester->age = $validated['age'];
+        $quester->guild_id = $validated['guild_id'];
+        $quester->user_id = auth()->id();
+        $quester->save();
+
+        $profile = new Profile();
+        $profile->level = 1;
+        $profile->exp_points = 0;
+        $profile->quester_id = $quester->id;
+        $profile->save();
+
+        return redirect()->route('quests.index')->with('message', 'Welcome, ' . $quester->username . '. Find your first quest.');
     }
 
     /**
@@ -43,7 +71,7 @@ class QuesterController extends Controller
             'user.postedQuests',
             'user.comments',
         ]);
-        return view('questers.show', compact('quester'));        
+        return view('questers.show', compact('quester'));
     }
 
     /**

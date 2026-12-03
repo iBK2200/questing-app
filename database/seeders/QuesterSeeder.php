@@ -17,6 +17,7 @@ class QuesterSeeder extends Seeder
         $user = User::factory()->create([
         'name' => 'iBK',
         'email' => 'test@example.com',
+        'role' => 'admin',
         ]);
         
         $q = new Quester();

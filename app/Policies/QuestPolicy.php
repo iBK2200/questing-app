@@ -37,7 +37,7 @@ class QuestPolicy
      */
     public function update(User $user, Quest $quest): Response
     {
-        return $user->id === $quest->user_id
+        return $user->id === $quest->user_id || $user->role === "admin"
         ? Response::allow()
         : Response::deny('You are not the poster of this quest.');
     }
@@ -47,7 +47,7 @@ class QuestPolicy
      */
     public function delete(User $user, Quest $quest): Response
     {
-        return $user->id === $quest->user_id
+        return $user->id === $quest->user_id || $user->role === "admin"
         ? Response::allow()
         : Response::deny('You are not the poster of this quest.');
     }

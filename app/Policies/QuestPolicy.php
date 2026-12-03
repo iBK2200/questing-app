@@ -35,17 +35,21 @@ class QuestPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, Quest $quest): bool
+    public function update(User $user, Quest $quest): Response
     {
-        return false;
+        return $user->id === $quest->user_id
+        ? Response::allow()
+        : Response::deny('You are not the poster of this quest.');
     }
 
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, Quest $quest): bool
+    public function delete(User $user, Quest $quest): Response
     {
-        return false;
+        return $user->id === $quest->user_id
+        ? Response::allow()
+        : Response::deny('You are not the poster of this quest.');
     }
 
     /**

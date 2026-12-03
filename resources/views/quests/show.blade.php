@@ -46,10 +46,11 @@
                 <span>{{ $comment->created_at->diffForHumans() }}</span>
                 <p>{{ $comment->body }}</p>
                 <a href="{{ route('comments.edit', $comment) }}">Edit</a>
-                <form method="POST" action="{{ route('quests.destroy', $quest) }}">
+
+                <form method="POST" action="{{ route('comments.destroy', $comment) }}">
                     @csrf
                     @method('DELETE')
-                    <button type="submit">Delete Quest</button>
+                    <button type="submit">Delete</button>
                 </form>
             </div>
         @endforeach
@@ -60,6 +61,7 @@
         <textarea name="body" rows="2">{{ old('body') }}</textarea>
         <button type="submit">Post comment</button>
     </form>
+
 
     <p><a href="{{ route('quests.index') }}">Back to Quests</a></p>
 @endsection

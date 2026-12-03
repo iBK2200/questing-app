@@ -40,10 +40,10 @@ class CommentController extends Controller
         $comment->quest_id = $quest->id;
         $comment->user_id = auth()->id();
         $comment->save();
-        
+
         session()->flash('message', 'Comment added successfully!');
         return redirect()->route('quests.show', $quest);
-}
+    }
 
     /**
      * Display the specified resource.
@@ -56,17 +56,34 @@ class CommentController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Comment $comment)
     {
-        
+        if (!(Gate::allows('update', $comment))) {
+            session()->flash('message', 'You are not authorized to edit this comment.');
+            return redirect()->back();
+        }
+        return view('comments.edit', compact('comment'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Comment $comment)
     {
-        
+        if (!Gate::allows('update', $comment)) {
+            session()->flash('message', 'You are not authorized to edit this comment.');
+            return redirect()->route('quests.show', $comment->quest_id);
+        }
+
+        $validatedData = $request->validate([
+            'body' => 'required|string|max:100',
+        ]);
+
+        $comment->body = $validatedData['body'];
+        $comment->save();
+
+        session()->flash('message', 'Comment updated successfully!');
+        return redirect()->route('quests.show', $comment->quest_id);
     }
 
     /**

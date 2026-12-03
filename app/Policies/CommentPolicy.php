@@ -37,7 +37,7 @@ class CommentPolicy
      */
     public function update(User $user, Comment $comment): Response
     {
-        return $user->id === $comment->user_id
+        return $user->id === $comment->user_id || $user->role === "admin"
         ? Response::allow()
         : Response::deny('You are not the poster of this comment.');
     }
@@ -47,7 +47,7 @@ class CommentPolicy
      */
     public function delete(User $user, Comment $comment): Response
     {
-        return $user->id === $comment->user_id
+        return $user->id === $comment->user_id || $user->role === 'admin'
         ? Response::allow()
         : Response::deny('You are not the poster of this comment.');
     }

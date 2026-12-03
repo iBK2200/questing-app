@@ -39,7 +39,7 @@ class CommentPolicy
     {
         return $user->id === $comment->user_id || $user->role === "admin"
         ? Response::allow()
-        : Response::deny('You are not the poster of this comment.');
+        : Response::deny('You are not authorised to update this comment.');
     }
 
     /**
@@ -49,7 +49,7 @@ class CommentPolicy
     {
         return $user->id === $comment->user_id || $user->role === 'admin'
         ? Response::allow()
-        : Response::deny('You are not the poster of this comment.');
+        : Response::deny('You are not authorised to delete this comment.');
     }
 
     /**

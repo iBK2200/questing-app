@@ -39,7 +39,7 @@ class QuestPolicy
     {
         return $user->id === $quest->user_id || $user->role === "admin"
         ? Response::allow()
-        : Response::deny('You are not the poster of this quest.');
+        : Response::deny('You are not authorised to update this quest.');
     }
 
     /**
@@ -49,7 +49,7 @@ class QuestPolicy
     {
         return $user->id === $quest->user_id || $user->role === "admin"
         ? Response::allow()
-        : Response::deny('You are not the poster of this quest.');
+        : Response::deny('You are not authorised to delete this quest.');
     }
 
     /**

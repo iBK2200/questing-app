@@ -91,13 +91,12 @@ class CommentController extends Controller
      */
     public function destroy(Comment $comment)
     {
-        if (Gate::allows('delete', $comment)) {
-            $comment->delete();
-            session()->flash('message', 'Comment deleted successfully!');
-            return redirect()->back();
-        } else {
-            session()->flash('error', 'You are not authorized to delete this comment.');
-            return redirect()->back();
+        if (!(Gate::allows('delete', $comment))) {
+            session()->flash('message', 'You are not authorized to delete this comment.');
+            return redirect()->route('quests.show', $comment->quest_id);
         }
+        $comment->delete();
+        session()->flash('message', 'Comment deleted successfully!');
+        return redirect()->route('quests.show', $comment->quest_id);
     }
 }

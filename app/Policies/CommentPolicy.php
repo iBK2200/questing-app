@@ -35,17 +35,21 @@ class CommentPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, Comment $comment): bool
+    public function update(User $user, Comment $comment): Response
     {
-        return false;
+        return $user->id === $comment->user_id
+        ? Response::allow()
+        : Response::deny('You are not the poster of this comment.');
     }
 
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, Comment $comment): bool
+    public function delete(User $user, Comment $comment): Response
     {
-        return false;
+        return $user->id === $comment->user_id
+        ? Response::allow()
+        : Response::deny('You are not the poster of this comment.');
     }
 
     /**

@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Gate;
 use App\Models\Quest;
+
 
 class QuestController extends Controller
 {
@@ -46,7 +49,7 @@ class QuestController extends Controller
 
         session()->flash('message', 'Quest created successfully!');
         return redirect()->route('quests.index');
-        
+
     }
 
     /**
@@ -62,6 +65,11 @@ class QuestController extends Controller
      */
     public function edit(Quest $quest)
     {
+        if (!Gate::allows('update', $quest)) {
+            session()->flash('message', 'You are not allowed to edit this quest.');
+            return redirect()->route('quests.index');
+        }
+
         return view('quests.edit', ['quest' => $quest]);
     }
 
@@ -90,10 +98,16 @@ class QuestController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Quest $quest)
+    public function destroy(Quest $quest): RedirectResponse
     {
+        if (!Gate::allows('delete', $quest)) {
+            session()->flash('message', 'You are not authorized to delete this quest.');
+            return redirect()->route('quests.index');
+        }
+
         $quest->delete();
 
-       return redirect()->route('quests.index')->with('message', 'Quest deleted successfully!');
+        session()->flash('message', 'Quest deleted successfully!');
+        return redirect()->route('quests.index');
     }
 }

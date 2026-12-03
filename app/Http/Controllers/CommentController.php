@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Comment;
 use App\Models\Quest;
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Gate;
 
 class CommentController extends Controller
 {
@@ -56,7 +58,7 @@ class CommentController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        
     }
 
     /**
@@ -64,14 +66,21 @@ class CommentController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Comment $comment)
     {
-        //
+        if (Gate::allows('delete', $comment)) {
+            $comment->delete();
+            session()->flash('message', 'Comment deleted successfully!');
+            return redirect()->back();
+        } else {
+            session()->flash('error', 'You are not authorized to delete this comment.');
+            return redirect()->back();
+        }
     }
 }

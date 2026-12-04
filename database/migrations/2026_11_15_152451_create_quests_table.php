@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('description');
             $table->integer('difficulty');
             $table->integer('exp_reward');
+            $table->string('image_path')->nullable();
             $table->timestamps();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
         });

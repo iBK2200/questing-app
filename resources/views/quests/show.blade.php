@@ -27,41 +27,10 @@
         <button type="submit">Delete Quest</button>
     </form>
 
-    <h2>Comments ({{ $quest->comments->count() }})</h2>
+    <livewire:comments :quest="$quest" />
 
-    @if ($quest->comments->isEmpty())
-        <p>No comments posted yet.</p>
-    @else
-        @foreach ($quest->comments as $comment)
-            <div>
-                <strong>
-                    @if ($comment->user->quester)
-                        <a href="{{ route('questers.show', $comment->user->quester) }}">
-                            {{ $comment->user->quester->username }}
-                        </a>
-                    @else
-                        {{ $comment->user->name }}
-                    @endif
-                </strong>
-                <span>{{ $comment->created_at->diffForHumans() }}</span>
-                <p>{{ $comment->body }}</p>
-                <a href="{{ route('comments.edit', $comment) }}">Edit</a>
-
-                <form method="POST" action="{{ route('comments.destroy', $comment) }}">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit">Delete</button>
-                </form>
-            </div>
-        @endforeach
-    @endif
-
-    <form method="POST" action="{{ route('comments.store', $quest) }}">
-        @csrf
-        <textarea name="body" rows="2">{{ old('body') }}</textarea>
-        <button type="submit">Post comment</button>
-    </form>
-
-
+    <div>
+        <button type = "submit"> Show all Questers on this quest.</button>
+        
     <p><a href="{{ route('quests.index') }}">Back to Quests</a></p>
 @endsection

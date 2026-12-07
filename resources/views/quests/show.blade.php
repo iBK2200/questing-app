@@ -17,6 +17,9 @@
                 {{ $quest->poster->name }}
             @endif
         </li>
+        @if ($quest->image_path)
+            <img src="{{ asset('storage/' . $quest->image_path) }}" alt="Quest Image" height:"400" width = "400"><
+        @endif
     </ul>
 
     <p><a href="{{ route('quests.edit', $quest) }}">Edit Quest</a></p>

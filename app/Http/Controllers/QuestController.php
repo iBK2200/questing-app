@@ -37,6 +37,7 @@ class QuestController extends Controller
             'description' => 'required|string',
             'difficulty' => 'required|numeric|max:10',
             'exp_reward' => 'required|numeric|min:0',
+            'image' => 'nullable|image',
         ]);
 
         $quest = new Quest();
@@ -45,6 +46,10 @@ class QuestController extends Controller
         $quest->difficulty = $validatedData['difficulty'];
         $quest->exp_reward = $validatedData['exp_reward'];
         $quest->user_id = auth()->user()->id;
+
+        if ($request->hasFile('image')) {
+            $quest->image_path = $request->image('image')->cover(400,400)->storeAs(path:'quests', name: 'image.jpg', disk: 'public');
+        }
         $quest->save();
 
         session()->flash('message', 'Quest created successfully!');

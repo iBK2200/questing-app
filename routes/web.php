@@ -26,6 +26,7 @@ Route::middleware(['auth', EnsureUserHasQuester::class])->group(function () {
     Route::get('/quests/{quest}/edit', [QuestController::class, 'edit'])->name('quests.edit');
     Route::put('/quests/{quest}', [QuestController::class, 'update'])->name('quests.update');
     Route::delete('/quests/{quest}', [QuestController::class, 'destroy'])->name('quests.destroy');
+    Route::get('/quests/{quest}/questers', [QuestController::class, 'questers'])->name('quests.questers');
     Route::post('/quests/{quest}/comments', [CommentController::class, 'store'])->name('comments.store');
 
     Route::get('/questers/{quester}', [QuesterController::class, 'show'])->name('questers.show');

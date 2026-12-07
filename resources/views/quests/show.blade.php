@@ -18,7 +18,7 @@
             @endif
         </li>
         @if ($quest->image_path)
-            <img src="{{ asset('storage/' . $quest->image_path) }}" alt="Quest Image" height:"400" width = "400"><
+            <img src="{{ asset('storage/' . $quest->image_path) }}" alt="Quest Image" height:"400" width="400">
         @endif
     </ul>
 
@@ -32,8 +32,6 @@
 
     <livewire:comments :quest="$quest" />
 
-    <div>
-        <button type = "submit"> Show all Questers on this quest.</button>
-        
+
     <p><a href="{{ route('quests.index') }}">Back to Quests</a></p>
 @endsection

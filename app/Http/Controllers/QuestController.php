@@ -115,4 +115,11 @@ class QuestController extends Controller
         session()->flash('message', 'Quest deleted successfully!');
         return redirect()->route('quests.index');
     }
+
+    public function questers(Quest $quest)
+{
+    $quest->load('questers.guild', 'questers.profile');
+
+    return view('quests.questers', compact('quest'));
+}
 }

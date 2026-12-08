@@ -32,6 +32,11 @@
 
     <livewire:comments :quest="$quest" />
 
+    <p>
+        <a href="{{ route('quests.questers', $quest) }}">
+            View all questers on this quest ({{ $quest->questers()->count() }})
+        </a>
+    </p>
 
     <p><a href="{{ route('quests.index') }}">Back to Quests</a></p>
 @endsection

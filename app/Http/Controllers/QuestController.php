@@ -15,8 +15,12 @@ class QuestController extends Controller
      */
     public function index()
     {
-        $quests = Quest::with('poster')->paginate(10);
-        return view('quests.index', compact('quests'));
+        $quests = Quest::with('poster.quester')
+            ->withCount('comments')
+            ->latest('id')
+    ->paginate(10);
+
+        return view('quests.index', ['quests' => $quests]);
     }
 
     /**
@@ -48,7 +52,7 @@ class QuestController extends Controller
         $quest->user_id = auth()->user()->id;
 
         if ($request->hasFile('image')) {
-            $quest->image_path = $request->image('image')->cover(400,400)->storeAs(path:'quests', name: 'image.jpg', disk: 'public');
+            $quest->image_path = $request->image('image')->cover(400, 400)->storeAs(path: 'quests', name: 'image.jpg', disk: 'public');
         }
         $quest->save();
 
@@ -117,9 +121,9 @@ class QuestController extends Controller
     }
 
     public function questers(Quest $quest)
-{
-    $quest->load('questers.guild', 'questers.profile');
+    {
+        $quest->load('questers.guild', 'questers.profile');
 
-    return view('quests.questers', compact('quest'));
-}
+        return view('quests.questers', compact('quest'));
+    }
 }

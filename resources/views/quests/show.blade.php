@@ -14,7 +14,7 @@
         @if ($quest->image_path)
             <img src="{{ asset('storage/' . $quest->image_path) }}"
                  alt="Image for the quest {{ $quest->title }}"
-                 class="w-full rounded">
+                 class="w-20 h-20 rounded">
         @endif
 
         <h1 class="text-2xl font-bold">{{ $quest->title }}</h1>

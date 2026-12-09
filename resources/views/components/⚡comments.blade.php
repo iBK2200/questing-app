@@ -17,6 +17,8 @@ new class extends Component
 
     public function save()
     {
+        abort_unless(auth()->user()?->quester, 403);
+
         $validatedData = $this->validate([
             'body' => 'required|string|max:100',
         ]);
@@ -33,44 +35,67 @@ new class extends Component
 ?>
 
 <div>
-    <h2>Comments ({{ $this->comments()->count() }})</h2>
+    <h2 class="text-xl font-semibold mb-4">
+        Comments ({{ $this->comments()->count() }})
+    </h2>
 
-    <div>
+    <div aria-live="polite" class="space-y-4 mb-6">
         @if ($this->comments()->isEmpty())
-            <p>No comments posted yet.</p>
+            <p class="text-white">No comments posted yet.</p>
         @else
             @foreach ($this->comments() as $comment)
-                <div wire:key="comment-{{ $comment->id }}">
-                        @if ($comment->user->quester)
-                            <a href="{{ route('questers.show', $comment->user->quester) }}">
-                                {{ $comment->user->quester->username }}
-                            </a>
-                        @else
-                            {{ $comment->user->name }}
-                        @endif
-                    <span>{{ $comment->created_at->diffForHumans() }}</span>
-                    <p>{{ $comment->body }}</p>
+                <div wire:key="comment-{{ $comment->id }}" >
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-sm">
+                            @if ($comment->user->quester)
+                                <a href="{{ route('questers.show', $comment->user->quester) }}"
+                                   class="font-semibold hover:underline">
+                                    {{ $comment->user->quester->username }}
+                                </a>
+                            @else
+                                <span class="font-semibold">{{ $comment->user->name }}</span>
+                            @endif
+                            <span class="text-gray-600 dark:text-gray-400">· {{ $comment->created_at->diffForHumans() }}</span>
+                        </p>
 
-                    @can('update', $comment)
-                        <a href="{{ route('comments.edit', $comment) }}">Edit</a>
-                    @endcan
+                        <div class="flex gap-2 justify-between text-sm">
+                            @can('update', $comment)
+                                <a href="{{ route('comments.edit', $comment) }}"
+                                   class="text-indigo-700 dark:text-indigo-300 hover:underline"
+                                   aria-label="Edit comment by {{ $comment->user->quester?->username ?? $comment->user->name }}">
+                                    Edit
+                                </a>
+                            @endcan
 
-                    @can('delete', $comment)
-                        <form method="POST" action="{{ route('comments.destroy', $comment) }}" style="display:inline">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit">Delete</button>
-                        </form>
-                    @endcan
+                            @can('delete', $comment)
+                                <form method="POST" action="{{ route('comments.destroy', $comment) }}"
+                                      onsubmit="return confirm('Delete this comment?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                            class="text-red-600 hover:underline"
+                                            aria-label="Delete comment by {{ $comment->user->quester?->username ?? $comment->user->name }}">
+                                        Delete
+                                    </button>
+                                </form>
+                            @endcan
+                        </div>
+                    </div>
+
+                    <p class="mt-1">{{ $comment->body }}</p>
                 </div>
             @endforeach
         @endif
     </div>
 
-    <form wire:submit="save">
+    <form wire:submit="save" class="space-y-2">
         <label for="body">Add a comment</label>
-        <textarea id="body" wire:model="body" rows="2"></textarea>
-        @error('body') <p role="alert">{{ $message }}</p> @enderror
-        <button type="submit">Post comment</button>
+        <textarea id="body" wire:model="body" rows="3"
+                  class="w-full rounded text-gray-900 dark:bg-gray-900 dark:text-gray-100 dark:border-gray-700"></textarea>
+        @error('body') <p role="alert" class="error text-sm text-red-600">{{ $message }}</p> @enderror
+        <button type="submit"
+                class="bg-indigo-600 text-white px-4 py-2 rounded">
+            Post comment
+        </button>
     </form>
 </div>

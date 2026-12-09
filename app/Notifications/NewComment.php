@@ -6,17 +6,19 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use App\Models\Comment;
 
 class NewComment extends Notification
 {
     use Queueable;
 
+    public Comment $comment;
+
     /**
      * Create a new notification instance.
      */
-    public function __construct()
+    public function __construct(Comment $comment)
     {
-        //
     }
 
     /**
@@ -26,7 +28,7 @@ class NewComment extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        return ['database'];
     }
 
     /**
@@ -48,7 +50,9 @@ class NewComment extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            //
+            'quest_id' => $this->comment->quest->id,
+            'quest_title' => $this->comment->quest->title,
+            'commenter' => $this->comment->user->quester->name,
         ];
     }
 }

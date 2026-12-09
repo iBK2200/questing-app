@@ -3,40 +3,66 @@
 @section('title', $quest->title)
 
 @section('content')
-    <ul>
-        <li><strong>Title:</strong> {{ $quest->title }}</li>
-        <li><strong>Description:</strong> {{ $quest->description }}</li>
-        <li><strong>Difficulty:</strong> {{ $quest->difficulty }}</li>
-        <li><strong>EXP Reward:</strong> {{ $quest->exp_reward }}</li>
-        <li><strong>Posted by:</strong>
+<div class="max-w-4xl mx-auto p-6 space-y-6">
+
+    <a href="{{ route('quests.index') }}" class="text-indigo-600 dark:text-indigo-300 hover:underline">
+        Back to Quest Board
+    </a>
+
+    <div class="bg-white dark:bg-gray-800 p-6 rounded space-y-4">
+
+        @if ($quest->image_path)
+            <img src="{{ asset('storage/' . $quest->image_path) }}"
+                 alt="Image for the quest {{ $quest->title }}"
+                 class="w-full rounded">
+        @endif
+
+        <h1 class="text-2xl font-bold">{{ $quest->title }}</h1>
+
+        <p class="text-sm text-gray-600 dark:text-gray-400">
+            Posted by
             @if ($quest->poster->quester)
-                <a href="{{ route('questers.show', $quest->poster->quester) }}">
+                <a href="{{ route('questers.show', $quest->poster->quester) }}" class="hover:underline">
                     {{ $quest->poster->quester->username }}
                 </a>
             @else
                 {{ $quest->poster->name }}
             @endif
-        </li>
-        @if ($quest->image_path)
-            <img src="{{ asset('storage/' . $quest->image_path) }}" alt="Quest Image" height:"400" width="400">
-        @endif
-    </ul>
+        </p>
 
-    <p><a href="{{ route('quests.edit', $quest) }}">Edit Quest</a></p>
+        <p>{{ $quest->description }}</p>
 
-    <form method="POST" action="{{ route('quests.destroy', $quest) }}">
-        @csrf
-        @method('DELETE')
-        <button type="submit">Delete Quest</button>
-    </form>
+        <p class="text-sm">
+            Difficulty {{ $quest->difficulty }}/5 · {{ $quest->exp_reward }} EXP reward
+        </p>
 
-    <livewire:comments :quest="$quest" />
+        <p>
+            <a href="{{ route('quests.questers', $quest) }}" class="text-indigo-700 dark:text-indigo-300 hover:underline">
+                View all questers on this quest ({{ $quest->questers()->count() }})
+            </a>
+        </p>
 
-    <p>
-        <a href="{{ route('quests.questers', $quest) }}">
-            View all questers on this quest ({{ $quest->questers()->count() }})
-        </a>
-    </p>
+        <div class="flex mx-auto space-x-4">
+            @can('update', $quest)
+                <a href="{{ route('quests.edit', $quest) }}" class="bg-indigo-600 text-white px-4 py-2 rounded">
+                    Edit
+                </a>
+            @endcan
 
-    <p><a href="{{ route('quests.index') }}">Back to Quests</a></p>
+            @can('delete', $quest)
+                <form method="POST" action="{{ route('quests.destroy', $quest) }}">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded">
+                        Delete
+                    </button>
+                </form>
+            @endcan
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 rounded">
+        <livewire:comments :quest="$quest" />
+    </div>
+</div>
 @endsection

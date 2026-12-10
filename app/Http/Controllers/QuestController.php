@@ -18,7 +18,7 @@ class QuestController extends Controller
         $quests = Quest::with('poster.quester')
             ->withCount('comments')
             ->latest('id')
-    ->paginate(10);
+            ->paginate(10);
 
         return view('quests.index', ['quests' => $quests]);
     }

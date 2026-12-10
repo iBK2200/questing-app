@@ -39,8 +39,8 @@ class QuestController extends Controller
         $validatedData = $request->validate([
             'title' => 'required|string|max:50',
             'description' => 'required|string',
-            'difficulty' => 'required|numeric|max:10',
-            'exp_reward' => 'required|numeric|min:0',
+            'difficulty' => 'required|numeric|min:1|max:10',
+            'exp_reward' => 'required|numeric|min:1|max:1000',
             'image' => 'nullable|image',
         ]);
 
@@ -90,8 +90,8 @@ class QuestController extends Controller
         $validatedData = $request->validate([
             'title' => 'required|string|max:50',
             'description' => 'required|string',
-            'difficulty' => 'required|numeric|max:10',
-            'exp_reward' => 'required|numeric|min:0',
+            'difficulty' => 'required|numeric|min:1|max:10',
+            'exp_reward' => 'required|numeric|min:1|max:1000',
         ]);
 
         $quest->title = $validatedData['title'];

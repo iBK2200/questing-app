@@ -19,6 +19,7 @@ class NewComment extends Notification
      */
     public function __construct(Comment $comment)
     {
+        $this->comment = $comment;
     }
 
     /**
@@ -52,7 +53,7 @@ class NewComment extends Notification
         return [
             'quest_id' => $this->comment->quest->id,
             'quest_title' => $this->comment->quest->title,
-            'commenter' => $this->comment->user->quester->name,
+            'commenter' => $this->comment->user->quester->username,
         ];
     }
 }

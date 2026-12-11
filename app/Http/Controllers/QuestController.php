@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
 use App\Models\Quest;
+use App\EnemyService;
 
 
 class QuestController extends Controller
@@ -66,7 +67,8 @@ class QuestController extends Controller
      */
     public function show(Quest $quest)
     {
-        return view('quests.show', ['quest' => $quest]);
+        $EnemyService = app()->make("EnemyService");
+        return view('quests.show', ['quest' => $quest, 'enemy' => $EnemyService ->getEnemy($quest->difficulty)]);
     }
 
     /**

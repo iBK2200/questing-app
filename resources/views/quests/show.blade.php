@@ -35,6 +35,8 @@
                 Difficulty {{ $quest->difficulty }}/5 · {{ $quest->exp_reward }} EXP reward
             </p>
 
+            <p class="text-sm text-red-500">
+                You may encounter: {{ $enemy }}
             <p>
                 <a href="{{ route('quests.questers', $quest) }}"
                     class="text-indigo-700 dark:text-indigo-300 hover:underline">

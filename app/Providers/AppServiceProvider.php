@@ -12,7 +12,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        app()->singleton("enemyService", function ($app) {
+        app()->singleton("EnemyService", function ($app) {
             return new EnemyService("https://www.dnd5eapi.co/api/2014");
         });
     }

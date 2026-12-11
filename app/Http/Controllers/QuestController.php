@@ -38,7 +38,7 @@ class QuestController extends Controller
     public function store(Request $request)
     {
         $validatedData = $request->validate([
-            'title' => 'required|string|max:50',
+            'title' => 'required|string|max:100',
             'description' => 'required|string',
             'difficulty' => 'required|numeric|min:1|max:10',
             'exp_reward' => 'required|numeric|min:1|max:1000',
@@ -90,7 +90,7 @@ class QuestController extends Controller
     public function update(Request $request, Quest $quest)
     {
         $validatedData = $request->validate([
-            'title' => 'required|string|max:50',
+            'title' => 'required|string|max:100',
             'description' => 'required|string',
             'difficulty' => 'required|numeric|min:1|max:10',
             'exp_reward' => 'required|numeric|min:1|max:1000',
